@@ -11,6 +11,10 @@ Agent 24 is an autonomous AI coding & technical assistant for Android — a term
 - [[Permissions]]
 - [[Providers]]
 - [[Sessions]]
+- [[Skills]]
+- [[MCP]]
+- [[Settings]]
+- [[Hooks]]
 - [[Troubleshooting]]
 
 ## Quick start
