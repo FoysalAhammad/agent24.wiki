@@ -1,24 +1,41 @@
-# Sessions
+# 🗂️ Sessions
 
-## Lifecycle
+Each session is its own window: separate chat, database, todos and working
+directory.
 
-1. **startNewSession** — id `session_<timestamp>`, metadata created, system message saved.
-2. **loadSession** — loads messages, updates timestamp.
-3. **deleteSession** — removes db, folders and metadata.
+## 🔄 Lifecycle
 
-## Queue
+- `/new` creates one — fresh permissions too (previous **Always** grants reset)
+- `/sessions` lists all; tap to switch
+- `/fork` duplicates the current session
+- deleting a session removes its database and metadata
 
-If a session is busy, new messages go into a queue and show `Queued (N pending)`; they drain when the current task finishes.
+## ⏳ Queue
 
-## Auto features
+Busy session? New messages wait in a queue and run in order — you will see
+*Queued (N pending)* instead of losing the message.
+
+## 🤖 Auto features
 
 | Feature | Trigger |
 |---------|---------|
-| Auto-title | first user message |
-| Auto-summary | session switch |
-| Auto-compaction | tokens > 80% |
-| Auto-queue | session busy |
+| Auto-title | after your first message |
+| Auto-summary | when you switch away |
+| Auto-compaction | context passes ~80% of the window |
+| Retry chip | a reply ends mid-task — tap to resend |
 
-## Data
+## 📨 Message types
 
-Per-session SQLite db under `.local/share/agent24/sessions/<id>/session.db` (tables: `messages`, `todos`). Global db holds `settings`, `logs`, `projects`, `session_metadata`.
+User · Agent · System · Command output · Error · Permission · Thinking · Todo
+— each rendered with its own card style.
+
+
+---
+
+<div align="center">
+
+**[🏠 Home](Home)** · [Docs site](https://foysalahammad.github.io/agent24) ·
+[Repository](https://github.com/FoysalAhammad/agent24) ·
+[Report an issue](https://github.com/FoysalAhammad/agent24/issues)
+
+</div>

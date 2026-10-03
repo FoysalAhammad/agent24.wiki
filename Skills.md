@@ -1,29 +1,59 @@
-# Skills
+# 📚 Skills
 
-Skills are markdown instruction files that extend the agent with specialized knowledge.
+Skills are markdown files that teach the agent a specialised workflow — they
+load on demand instead of living in every prompt.
 
-## Location
-
-`~/.config/agent24/skills/` — one `.md` file per skill.
-
-## Usage
-
-| Action | How |
-|--------|-----|
-| List skills | `/skills` |
-| Load a skill | the agent calls the `skill` tool with `{ "name": "skill-name" }` |
-| Add a skill | drop a new `.md` file into the skills folder |
-
-Loaded skills are listed in the system prompt, so the agent knows what is available before you ask.
-
-## Example
+## 📍 Where they live
 
 ```
-skill -> { "name": "settings-customization" }
+~/.config/agent24/skills/<name>.md
 ```
 
-## Writing a skill
+`/skills` lists what is loaded. The `skill` tool pulls one in mid-task.
 
-- One focused topic per file.
-- Use headings and tables — the agent parses them well.
-- Keep it short; the skill is injected into context when loaded.
+## 📥 Install more from the repository
+
+The repo ships ready-made skills under
+[`assets/skills/`](https://github.com/FoysalAhammad/agent24/tree/main/assets/skills):
+
+```bash
+curl -L -o ~/.config/agent24/skills/settings-customization.md \
+  https://raw.githubusercontent.com/FoysalAhammad/agent24/main/assets/skills/settings-customization.md
+```
+
+Or simply ask the agent: **"install the settings skill from the repo"** —
+it downloads, installs and verifies for you. New skills work from the next
+turn. See [[Assets]] for every downloadable folder.
+
+## ✍️ Writing your own
+
+<details>
+<summary>Anatomy of a skill file</summary>
+
+```markdown
+# Skill name
+
+One paragraph: when this skill should be used.
+
+## Steps
+1. What to do first
+2. What to do next
+
+## Notes
+Constraints, examples, gotchas.
+```
+
+Drop the file in the skills folder — done.
+
+</details>
+
+
+---
+
+<div align="center">
+
+**[🏠 Home](Home)** · [Docs site](https://foysalahammad.github.io/agent24) ·
+[Repository](https://github.com/FoysalAhammad/agent24) ·
+[Report an issue](https://github.com/FoysalAhammad/agent24/issues)
+
+</div>

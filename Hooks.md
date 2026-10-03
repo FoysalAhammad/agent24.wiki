@@ -1,27 +1,35 @@
-# Hooks
+# 🪝 Hooks & Events
 
-Hooks let you run your own commands at fixed points in the agent's lifecycle.
+The app publishes session lifecycle events other components listen to — the
+same bus drives notifications, auto-summary and the UI.
 
-## Concepts
+## 📡 Events
 
-| Hook | Fires when |
-|------|------------|
-| Pre-tool | before a tool executes (can block or modify) |
-| Post-tool | after a tool returns (can post-process output) |
+| Event | Fired when |
+|-------|------------|
+| `SessionCreated` | `/new` builds a session |
+| `SessionLoaded` | you switch to a session |
+| `SessionDeleted` | a session is removed |
+| `SessionRenamed` | the auto-title (or a rename) lands |
 
-## Example use cases
+## 🧩 What listens
 
-- Auto-format on every `edit` (`prettier`, `ktlint`)
-- Run tests after a `write`
-- Log every `bash` command to a file
-- Block dangerous commands before they run
+- **UI** — swaps the window, restores drafts, re-shows pending popups
+- **Notifications** — pings you when a background session needs an answer
+- **Auto-summary** — summarises the session you just left
 
-## Config
+## ⚙️ Practical use
 
-Hooks are declared in `~/.config/agent24/agent24.json`. Each entry has a hook type, the tool it targets, and the shell command to run.
+Hooks are internal plumbing today — custom skills and commands sit on top of
+the same events. Watch the repository for an extension point.
 
-## Notes
 
-- Hooks run in the terminal environment, so they can use `pkg`/`python3` and your PATH.
-- A failing hook reports its output back to the agent.
-- Keep hooks fast — they sit in the tool execution path.
+---
+
+<div align="center">
+
+**[🏠 Home](Home)** · [Docs site](https://foysalahammad.github.io/agent24) ·
+[Repository](https://github.com/FoysalAhammad/agent24) ·
+[Report an issue](https://github.com/FoysalAhammad/agent24/issues)
+
+</div>

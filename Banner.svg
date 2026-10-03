@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="0.55" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="30" fill="#0b0f19"/>
+  <rect width="1200" height="320" rx="30" fill="url(#g)" opacity="0.92"/>
+  <rect width="1200" height="320" rx="30" fill="url(#dots)"/>
+  <rect width="1200" height="320" rx="30" fill="url(#glow)"/>
+  <rect x="60" y="64" width="118" height="52" rx="26" fill="#ffffff" opacity="0.18"/>
+  <text x="119" y="99" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle">A24</text>
+  <text x="600" y="150" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-3">Agent 24</text>
+  <text x="600" y="205" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" fill="#ffffff" opacity="0.92" text-anchor="middle">Autonomous AI coding &amp; technical assistant for Android</text>
+  <rect x="366" y="232" width="468" height="44" rx="22" fill="#0b0f19" opacity="0.45"/>
+  <text x="600" y="261" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">Local-first · 31 tools · permission-aware</text>
+</svg>

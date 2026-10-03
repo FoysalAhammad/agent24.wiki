@@ -1,19 +1,30 @@
-# MCP Integration
+# 🔌 MCP — Model Context Protocol
 
-Model Context Protocol (MCP) servers extend the agent with external tools.
+External MCP servers plug straight into the agent's tool layer.
 
-## Tool naming
+## 🔗 Naming
 
-MCP tools are prefixed: `mcp_{serverName}_{toolName}`
+Every server tool appears as `mcp_<server>_<tool>` — e.g.
+`mcp_github_create_issue` — and is permission-gated like any built-in tool.
 
-Example: `mcp_github_create_issue`, `mcp_slack_send_message`
+## 🧭 Flow
 
-## How it works
+1. A server is registered (URL or command + capabilities)
+2. Its tools join the model's tool list automatically
+3. The model calls them like native tools; results flow back into the chat
 
-- A connected server's **instructions** are added to the system prompt.
-- Its **tool definitions** are sent with every API call.
-- The agent calls an MCP tool like any built-in tool; the MCP manager executes it.
+## 🧩 What this unlocks
 
-## Connecting
+Issue trackers, databases, browsers, home automation — anything with an MCP
+server becomes a tool the agent can call, without shipping new app code.
 
-Configure servers in the MCP config file (`~/.config/agent24/`), then restart the session. Connected servers show up in the system prompt automatically.
+
+---
+
+<div align="center">
+
+**[🏠 Home](Home)** · [Docs site](https://foysalahammad.github.io/agent24) ·
+[Repository](https://github.com/FoysalAhammad/agent24) ·
+[Report an issue](https://github.com/FoysalAhammad/agent24/issues)
+
+</div>
